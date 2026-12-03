@@ -1,0 +1,1 @@
+</main><footer><div class="container footer-inner"><a class="logo light" href="<?=e(url('index.php'))?>"><i>g.</i> gather<span>.</span></a><p>A marketplace for good finds and independent sellers.</p><small>© <?=date('Y')?> Gather Marketplace · PHP & MySQL</small></div></footer><script src="<?=e(url('assets/js/main.js'))?>"></script></body></html>
