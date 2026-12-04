@@ -1,0 +1,6 @@
+<?php
+require __DIR__.'/app/bootstrap.php';$id=(int)($_GET['id']??0);$st=db()->prepare("SELECT p.*,s.store_name FROM products p JOIN sellers s ON s.id=p.seller_id WHERE p.id=? AND p.status='approved' AND p.active=1");$st->execute([$id]);$p=$st->fetch();
+if(!$p){http_response_code(404);$title='Not found';require __DIR__.'/app/header.php';echo '<div class="empty"><h1>Product not found</h1><a href="shop.php">Back to shop</a></div>';require __DIR__.'/app/footer.php';exit;}
+$title=$p['name'];require __DIR__.'/app/header.php'; ?>
+<div class="product-detail"><div class="detail-photo"><?php if($p['image']):?><img src="uploads/products/<?=e($p['image'])?>" alt="<?=e($p['name'])?>"><?php else:?><span>PRODUCT</span><?php endif;?></div><div><span class="eyebrow"><?=e($p['store_name'])?></span><h1><?=e($p['name'])?></h1><h2>৳<?=number_format((float)($p['sale_price']?:$p['price']),2)?></h2><p><?=nl2br(e($p['description']))?></p><p>Available stock: <?= (int)$p['stock']?></p><form method="post" action="cart/add.php"><?=csrf_field()?><input type="hidden" name="product_id" value="<?=$p['id']?>"><label>Quantity<input type="number" name="quantity" min="1" max="<?=max(1,(int)$p['stock'])?>" value="1"></label><button class="button">Add to cart</button></form></div></div>
+<?php require __DIR__.'/app/footer.php'; ?>
