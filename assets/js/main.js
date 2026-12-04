@@ -1,0 +1,1 @@
+document.addEventListener('DOMContentLoaded',()=>{const b=document.querySelector('.menu'),h=document.querySelector('.topbar');if(b&&h)b.addEventListener('click',()=>h.classList.toggle('open'));});
