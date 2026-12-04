@@ -1,4 +1,4 @@
-# EkhaneiSob — Multi-Vendor E-commerce Marketplace
+# EkhaneiSob Multi-Vendor E-commerce Marketplace
 
 PHP 8+ / MySQL multi-vendor marketplace starter project.
 
