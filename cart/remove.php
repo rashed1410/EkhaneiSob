@@ -1,0 +1,2 @@
+<?php
+require __DIR__.'/../app/bootstrap.php';require_login();if($_SERVER['REQUEST_METHOD']!=='POST')redirect('index.php');verify_csrf();db()->prepare("DELETE FROM cart_items WHERE user_id=? AND product_id=?")->execute([user()['id'],(int)($_POST['product_id']??0)]);redirect('index.php');

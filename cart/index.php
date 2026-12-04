@@ -1,0 +1,7 @@
+<?php
+require __DIR__.'/../app/bootstrap.php';require_login();$title='Shopping cart';
+$st=db()->prepare("SELECT ci.quantity,p.id,p.name,p.price,p.sale_price,p.stock,p.image,s.store_name FROM cart_items ci JOIN products p ON p.id=ci.product_id JOIN sellers s ON s.id=p.seller_id WHERE ci.user_id=?");$st->execute([user()['id']]);$items=$st->fetchAll();require __DIR__.'/../app/header.php';$total=0; ?>
+<div class="page-title"><span class="eyebrow">YOUR BAG</span><h1>Shopping cart</h1></div>
+<?php if(!$items):?><div class="empty"><h2>Your cart is empty</h2><a class="button" href="../shop.php">Start shopping</a></div><?php else:?>
+<div class="cart-list"><?php foreach($items as $it):$price=(float)($it['sale_price']?:$it['price']);$total+=$price*$it['quantity'];?><div class="cart-row"><div><b><?=e($it['name'])?></b><small><?=e($it['store_name'])?></small></div><span><?= (int)$it['quantity']?> × ৳<?=number_format($price,2)?></span><form method="post" action="remove.php"><?=csrf_field()?><input type="hidden" name="product_id" value="<?=$it['id']?>"><button class="link-button">Remove</button></form></div><?php endforeach;?><h2 class="cart-total">Total: ৳<?=number_format($total,2)?></h2><a class="button" href="../checkout.php">Continue to checkout</a></div><?php endif;?>
+<?php require __DIR__.'/../app/footer.php';?>
